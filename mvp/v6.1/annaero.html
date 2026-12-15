@@ -350,9 +350,9 @@ body.night .k-pin.police::before { background-image: url(data:image/webp;base64,
 .k-me { position: relative; width: 44px; height: 44px; pointer-events: none; }
 .k-me .ring { position: absolute; inset: -16px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 40%, transparent); animation: mepulse 1.6s ease-out infinite; }
 .k-me .badge { position: absolute; left: -18px; top: -18px; width: 80px; height: 80px; overflow: visible; }
-.k-me .rg { fill: #fff; stroke: #1b66d6; stroke-width: 4; }
+.k-me .rg { fill: #fff; stroke: #6a35ff; stroke-width: 4; }
 .k-me .pt { display: none; transform-origin: 40px 40px; transform: rotate(calc(var(--hd, 0deg) + var(--mr, 0deg))); transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
-.k-me .pt path { fill: #1b66d6; stroke: #fff; stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
+.k-me .pt path { fill: #6a35ff; stroke: #fff; stroke-width: 4; stroke-linejoin: round; paint-order: stroke; }
 body.nav .k-me .pt { display: block; }
 .k-me img { position: absolute; left: -8px; top: -3px; width: 60px; height: auto; }
 @keyframes mepulse { from { transform: scale(.45); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
@@ -408,13 +408,13 @@ body.nav .sugg { display: none; }
 .card .when b { font-size: clamp(26px, 7.8vw, 32px); line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .card .when span { color: var(--muted); font-size: 13px; }
 .card .cnt { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 14px; }
-:root { --pick: #eaf1fc; --pick-line: #1b66d6; --on-pick: #fff; }
+:root { --pick: #eaf1fc; --pick-line: #6a35ff; --on-pick: #fff; }
 :root[data-theme="dark"] { --pick: #1b2a42; --pick-line: #6cb4ff; --on-pick: #0f1b2d; }
 .k-bub { padding: 4px 10px; border: 1.5px solid #8f9ca6; border-radius: 99px; background: #fff; color: #1d2724; font: 800 13px/1.35 system-ui, "Malgun Gothic", sans-serif; white-space: nowrap; cursor: pointer; }
-.k-bub.on { background: #1b66d6; border-color: #fff; color: #fff; }
+.k-bub.on { background: #6a35ff; border-color: #fff; color: #fff; }
 .mapwrap.rot .k-bub { transform: rotate(calc(-1 * var(--mr, 0deg))) scale(var(--ms, 1)); }
 /* v5.3 길 안내: 낮 = 또렷한 안내선, 밤 = 밝은 귀갓길 */
-body.nav .navtop { display: block; left: max(10px, env(safe-area-inset-left)); width: min(420px, calc(100% - 20px)); padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #0c2f66; color: #fff; box-shadow: none; }
+body.nav .navtop { display: block; left: max(10px, env(safe-area-inset-left)); width: min(420px, calc(100% - 20px)); padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #2a1270; color: #fff; box-shadow: none; }
 .nt-main { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
 .nt-main svg { flex: none; width: 50px; height: 50px; }
 .nt-main b { display: block; font-size: clamp(30px, 9.4vw, 38px); line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
@@ -553,6 +553,45 @@ body.night .k-me .pt path { fill: #f2c200; stroke: #0f1b2d; }
   #mapset { top: calc(var(--mb) + 24px); }
   .toast { max-width: calc(100% - var(--mb) * 2 - 56px); }
 }
+
+/* ===== 야르 테마: 지우면 원래 디자인 ===== */
+:root {
+  --bg: #f3f0ff; --panel: #fff; --card: #f6f3ff; --chip: #ece6ff;
+  --ink: #1b1433; --muted: #645c80; --accent: #6a35ff; --on-accent: #fff;
+  --line: #e6dfff; --line2: #bcaef2; --selection: #efe9ff;
+  --pick: #f1ebff; --pick-line: #6a35ff; --on-pick: #fff;
+  --grad: linear-gradient(100deg, #6a35ff 0%, #b82fe0 55%, #e8307f 100%); --on-grad: #fff;
+}
+:root[data-theme="dark"] {
+  --bg: #0d0a1c; --panel: #120e25; --card: #1c1636; --chip: #261e48;
+  --ink: #f7f5ff; --muted: #b3abd0; --accent: #c8ff3d; --on-accent: #14102a;
+  --line: #2e2654; --line2: #5a4f8c; --selection: #2a2150;
+  --pick: #211a42; --pick-line: #c8ff3d; --on-pick: #14102a;
+  --grad: linear-gradient(100deg, #c8ff3d 0%, #3df5c4 100%); --on-grad: #14102a;
+}
+.route { border: 2px solid transparent; border-radius: 20px; background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box; box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 18%, transparent); }
+.sheet-head h2 { font-weight: 900; }
+.sheet-head h2::after { content: " ✦"; color: var(--accent); }
+.pill { background: var(--grad); color: var(--on-grad); border-radius: 999px; font-weight: 850; }
+.start:not(:disabled) { box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 38%, transparent); }
+.start:disabled { background: var(--chip); color: var(--muted); }
+.ghost { border-radius: 999px; }
+.card.hero, .card.hero:hover { border: 2px solid transparent; border-radius: 22px; background: linear-gradient(var(--pick), var(--pick)) padding-box, var(--grad) border-box; box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 22%, transparent); }
+.card em { background: var(--grad); color: var(--on-grad); border-radius: 999px; padding: 1px 9px; }
+.card .when b { font-weight: 900; }
+.map-stack, .map-control, .map-layers { border-radius: 18px; box-shadow: 0 6px 18px rgba(40, 16, 110, .18); }
+.map-button { border-radius: 16px; }
+.map-stack { overflow: hidden; }
+.map-stack .map-button { border-radius: 0; }
+.hbox { border-radius: 24px; }
+.set-r button, .gear-l button { border-radius: 14px; }
+.set-r button[aria-pressed="true"] { background: var(--grad); color: var(--on-grad); border-color: transparent; }
+.sugg { border-radius: 18px; }
+.k-end { border-radius: 999px; }
+.k-end.d, .k-bub.on { background: #6a35ff; color: #fff; }
+.k-end.d::after { border-top-color: #6a35ff; }
+body.nav:not(.night) .navtop { background: #2a1270; }
+body.nav:not(.night) .nt-sub { background: #6a35ff; }
 </style>
 </head>
 <body>
@@ -1057,7 +1096,7 @@ function drawRoutes() {
   var rest = us.filter(function (k) { return k !== cur; });
   rest.slice().reverse().concat(cur).forEach(function (k) {
     var r = ROUTE[k], path = RA && RA.k === k ? partPath(r, RA.s) : r.ll.map(function (p) { return LL(p[0], p[1]); });
-    LINEK[k] = k === cur ? [line(path, 14, "#0c2f66", 1, 5), line(path, 11.5, "#ffffff", 1, 6), line(path, 7.5, "#1b66d6", 1, 7)] : [line(path, 9.5, "#ffffff", 0.95, 1), line(path, 6, GREY[rest.indexOf(k)], 1, rest.indexOf(k) ? 2 : 3)];
+    LINEK[k] = k === cur ? [line(path, 14, "#2a1270", 1, 5), line(path, 11.5, "#ffffff", 1, 6), line(path, 7.5, "#6a35ff", 1, 7)] : [line(path, 9.5, "#ffffff", 0.95, 1), line(path, 6, GREY[rest.indexOf(k)], 1, rest.indexOf(k) ? 2 : 3)];
     // 말풍선 자리는 placeBubs 가 정한다 (지도 크기가 바뀔 때마다 다시)
     var at = pointAt(r, r.geo / 2);
     var el = document.createElement("div"), ll = toLL(at[0], at[1]);
@@ -1097,7 +1136,7 @@ function clearNavLine() { if (NL && NL.head) NL.head.setMap(null); NL = null; CH
 function drawNavLine() {
   var r = ROUTE[NAV], s = routeS(), w = cutPath(r, 0, s), a = cutPath(r, s, r.geo), n = NIGHT;
   NL = { walk: n ? [line(w, 5, "#9aa7b3", 0.9, 1, "shortdot")] : [line(w, 15, "#ffffff", 0.9, 1), line(w, 9, "#aab5bb", 1, 2)],
-    go: n ? [line(a, 30, "#f2c200", 0.16, 2), line(a, 21, "#f2c200", 0.28, 3), line(a, 14, "#0f1b2d", 1, 4), line(a, 8, "#f2c200", 1, 5)] : [line(a, 18, "#0c2f66", 1, 3), line(a, 15.5, "#ffffff", 1, 4), line(a, 10.5, "#1b66d6", 1, 5)],
+    go: n ? [line(a, 30, "#f2c200", 0.16, 2), line(a, 21, "#f2c200", 0.28, 3), line(a, 14, "#0f1b2d", 1, 4), line(a, 8, "#f2c200", 1, 5)] : [line(a, 18, "#2a1270", 1, 3), line(a, 15.5, "#ffffff", 1, 4), line(a, 10.5, "#6a35ff", 1, 5)],
     turn: [], head: null, t: -2, s: s };
   stepNavLine(s, true); drawChev();
 }
@@ -1111,7 +1150,7 @@ function stepNavLine(s, force) {
   NL.turn.forEach(function (l) { l.setMap(null); }); NL.turn = []; if (NL.head) { NL.head.setMap(null); NL.head = null; }
   if (i < 0) return;
   var c = turnsOf(r)[i].s, p = cutPath(r, c - 18, c + 16), e = pointAt(r, c + 17), b = bearingXY(pointAt(r, c + 8), pointAt(r, c + 20)), l = toLL(e[0], e[1]), el = document.createElement("div");
-  var fill = NIGHT ? "#f2c200" : "#ffffff", edge = NIGHT ? "#0f1b2d" : "#0c2f66";
+  var fill = NIGHT ? "#f2c200" : "#ffffff", edge = NIGHT ? "#0f1b2d" : "#2a1270";
   NL.turn = [line(p, 17, edge, 1, 6), line(p, 10, fill, 1, 7)];
   el.className = "k-head"; el.innerHTML = arrowSvg(b, fill, edge);
   NL.head = new kakao.maps.CustomOverlay({ map: map, position: LL(l[0], l[1]), content: el, yAnchor: 0.5, zIndex: 3, clickable: false });
@@ -1938,7 +1977,7 @@ $("voice").addEventListener("click", function () { VOICE = !VOICE; try { localSt
 /* ---------- 지도 표시 설명 ---------- */
 function buildLegend() {
   var h = "";
-  [["#1b66d6", "고른 길"], ["#8f9ca6", "다른 길"]].forEach(function (t) { h += '<span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="' + t[0] + '" stroke-width="4"/></svg>' + t[1] + "</span>"; });
+  [["#6a35ff", "고른 길"], ["#8f9ca6", "다른 길"]].forEach(function (t) { h += '<span><svg width="24" height="8" aria-hidden="true"><line x1="0" y1="4" x2="24" y2="4" stroke="' + t[0] + '" stroke-width="4"/></svg>' + t[1] + "</span>"; });
   [["light", "--accent"], ["cctv", "--ink"], ["bell", "--accent"], ["police", "--ink"]].forEach(function (t) {
     h += '<span><i class="lg-b lg-' + t[0] + '"></i>' + NAME[t[0]] + "</span>";
   });
